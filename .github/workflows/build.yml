@@ -42,7 +42,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
-          ./gradlew assembleRelease --no-daemon
+         bash gradlew assembleRelease --no-daemon
           cp app/build/outputs/apk/release/app-release.apk ../apoopan-launcher.apk
 
       - uses: actions/upload-artifact@v7
