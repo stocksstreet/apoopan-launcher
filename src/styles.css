@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import '@fontsource/noto-sans-malayalam/malayalam-500.css';
+@import '@fontsource/noto-sans-malayalam/malayalam-700.css';
+@import '@fontsource/noto-sans-malayalam/latin-500.css';
+@import '@fontsource/noto-sans-malayalam/latin-700.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Noto Sans Malayalam', system-ui, sans-serif;
+  --color-paper: #f7f6f2;
+}
+
+/* Every size in the app is in rem, so this one number scales text, icons and
+   buttons together. */
+html { font-size: 16px; }
+html[data-scale='large'] { font-size: 18px; }
+html[data-scale='xlarge'] { font-size: 20.5px; }
+
+html, body, #root { height: 100%; }
+body {
+  overflow: hidden;
+  font-weight: 500;
+  line-height: 1.45;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+input { user-select: text; }
+
+@layer components {
+  .screen {
+    @apply mx-auto flex h-full max-w-xl flex-col bg-paper text-stone-900 dark:bg-zinc-950 dark:text-white;
+    /* Capacitor sets these; env() covers other browsers. */
+    padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+    padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  }
+  .card { @apply rounded-3xl border border-stone-200 bg-white dark:border-zinc-800 dark:bg-zinc-900; }
+  .field {
+    @apply min-h-13 w-full rounded-2xl border border-stone-300 bg-white px-4 text-base placeholder:text-stone-500 dark:border-zinc-700 dark:bg-zinc-800 dark:placeholder:text-zinc-400;
+  }
+  /* A component class, so that utilities on a single button can override it. */
+  .btn {
+    @apply flex min-h-13 items-center justify-center gap-2 rounded-2xl px-3.5 py-2 text-base leading-tight font-bold transition active:scale-[0.97] disabled:opacity-45;
+  }
+  .btn svg { @apply shrink-0; }
+  .muted { @apply text-stone-600 dark:text-zinc-300; }
+}
+
+:focus-visible { outline: 3px solid #0d9488; outline-offset: 2px; }

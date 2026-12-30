@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- The app never talks to a server; this makes the WebView enforce it. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' data: 'unsafe-inline'; connect-src 'self' ws://localhost:*; object-src 'none'"
+    />
+    <title>അപ്പൂപ്പൻ ലോഞ്ചർ</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
